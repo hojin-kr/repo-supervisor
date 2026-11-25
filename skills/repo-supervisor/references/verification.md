@@ -42,6 +42,15 @@ Read only task-relevant feedback, commits, and local records already available a
 
 Record `failure evidence -> invariant -> owning structure/check -> negative case -> remaining judgment`. Delete superseded repetitive advice when a structural mechanism owns it; retain only the non-obvious reason or limits. Do not rewrite source or tests merely to make a check green. An expected value copied from the implementation can encode the bug: derive it from the user's criterion, a trusted specification, or a baseline whose behavior is explicitly intended. Have the independent reviewer challenge both the oracle and the implementation. Human review should concentrate on boundaries, tradeoffs, uncertain expectations, and unautomated behavior.
 
+## Visual correction loop
+
+Use this loop for generated, replaced, or repositioned artwork when appearance matters to acceptance. Scope the checks to the affected artwork and how the product displays it.
+
+1. Define the visible result before generation. Record reference imagery, minimum displayed size, intended crop, contact landmarks, the support surface, and layer order where relevant. Capture the same existing viewport and state when available.
+2. Inspect the source and one provisional composite at the intended scale. Check transparent edges, anatomy, contact, perspective, scale, and occlusion. If the source is wrong, revise the generation brief or the affected layer. If the source reads correctly by itself, adjust anchors, clipping, or layer order in the layout. Keep versioned source identity and contact measurements.
+3. Capture the real affected view in representative configurations. Compare the whole screen and the contact crop against the reference or baseline. Record the observed defect location, cause, correction, and retest outcome. Repeat the affected stage when the result still looks wrong.
+4. Add a narrowly scoped regression for measurable invariants such as aligned landmarks, foreground reach, layer order, or overlap with input regions. Directly inspect appearance criteria such as floating figures or unnatural hands. Record unobserved views as NOT RUN and visible unresolved defects as failing visual acceptance.
+
 ## Build a small project verification recipe
 
 Use the repository's existing harness first. When no repeatable behavioral path exists, add only the smallest project-local recipe/helper needed for the current acceptance criteria, within authorized scope. Locate it using that repository's skill/document conventions; do not install a plugin or impose another tool's directory layout.
