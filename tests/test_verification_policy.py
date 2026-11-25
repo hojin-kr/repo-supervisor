@@ -7,6 +7,7 @@ SKILL = ROOT / 'skills/repo-supervisor/SKILL.md'
 VERIFICATION = ROOT / 'skills/repo-supervisor/references/verification.md'
 CONTINUITY = ROOT / 'skills/repo-supervisor/references/continuity-and-evidence.md'
 README = ROOT / 'README.md'
+README_KO = ROOT / 'README.ko.md'
 
 
 class VerificationPolicyDocs(unittest.TestCase):
@@ -44,10 +45,14 @@ class VerificationPolicyDocs(unittest.TestCase):
         self.assertIn('every current issue acceptance criterion', continuity)
 
     def test_documented_installation_targets_configured_codex_home(self):
-        readme = README.read_text()
-        self.assertIn('${CODEX_HOME:-$HOME/.codex}/skills', readme)
-        self.assertIn('skills/repo-supervisor`가 원본입니다', readme)
-        self.assertIn('다른 작업 저장소의 복사본만 바꾸지 마세요', readme)
+        english = README.read_text()
+        korean = README_KO.read_text()
+        for readme in (english, korean):
+            self.assertIn('${CODEX_HOME:-$HOME/.codex}/skills', readme)
+        self.assertIn('`skills/repo-supervisor` directory is the source of truth', english)
+        self.assertIn('do not update only a copy in another work repository', english)
+        self.assertIn('skills/repo-supervisor`가 원본입니다', korean)
+        self.assertIn('다른 작업 저장소의 복사본만 바꾸지 마세요', korean)
 
     def test_skill_links_to_platform_specific_build_guidance(self):
         skill = SKILL.read_text()
