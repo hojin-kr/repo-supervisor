@@ -8,7 +8,7 @@ Configure profiles only from ChatGPT Codex models and available native tools. Ex
 
 - **Coordinator:** architecture, contracts, ambiguous requirements, decomposition, risk decisions, and integration. Prefer the strongest suitable reasoning capability available for these tasks.
 - **Bounded executor:** one well-understood objective with explicit inputs, limited write scope, and executable acceptance checks. Suitable for a smaller model only when the contract and context fit its demonstrated capability.
-- **Independent reviewer:** inspect the fixed candidate and raw evidence against the original acceptance criteria. Use sufficient capability for the risk, preferably a fresh context. Do not give it only an implementer's summary. If independent review is unavailable, disclose that limit; do not label a self-check independent.
+- **Independent reviewer:** inspect the fixed candidate and raw evidence against the original acceptance criteria. Use sufficient capability for the risk, preferably a fresh context. For visual criteria, use a profile that can inspect the original captures directly. Do not give it only an implementer's summary. If independent review is unavailable, disclose that limit; do not label a self-check independent.
 
 Split by coupling, risk, uncertainty, and context cost, not file count. A one-file security or state migration can need coordination; several mechanical files can be one bounded unit. Resolve uncertain interfaces first. Keep tightly coupled changes together if splitting would require shared mutable assumptions. Budget space for task instructions, relevant source, tool outputs, and the executor's work; reduce scope before dropping necessary context. Never split away the end-to-end acceptance obligation.
 

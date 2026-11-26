@@ -15,6 +15,8 @@ Map each acceptance criterion to its needed evidence layer: build, executed test
 
 Evidence reuse is source- and environment-bound. Record enough identity to cover the actual build/test inputs: source content and modes, assets and asset-generation inputs, configuration, dependency lock state, scheme/arguments, SDK and toolchain, destination, and relevant runtime/fixture state. Record the built product identity and the raw test result bundle (such as `.xcresult`) when those are used as evidence. The repository snapshot helper does not fingerprint ignored files, external tools, or mutable runtime state; identify those separately. Reuse a product or observation only when its relevant input identity and the acceptance criterion still match. A relevant input change invalidates only the affected evidence and dependent checks. A documentation-only change does not by itself require repeating a full application regression.
 
+Before retrying a check that consumes generated output, confirm the artifact and effective mode it actually read. Use the generated configuration, launcher arguments, or runtime identity to distinguish an input mismatch from a product defect. When validation modes rewrite the same staging directory, isolate their outputs or serialize the writers. Rerun the affected check on the intended artifact after correcting the input.
+
 ## Xcode builds and test selection
 
 An XcodeBuildMCP or other build-tool timeout means the caller stopped waiting; it does not establish that the child build or test process exited. Before starting a retry, inspect the owned operation or process ID, its current state, logs, and result-bundle status. If it is still running or its outcome is unknown, do not launch a duplicate. Resume observation or wait for a confirmed terminal state; only stop a process through an authorized control and after confirming it is the task's owned process. Keep one active writer per shared `DerivedData` directory; serialize work that shares it.
@@ -42,13 +44,28 @@ Read only task-relevant feedback, commits, and local records already available a
 
 Record `failure evidence -> invariant -> owning structure/check -> negative case -> remaining judgment`. Delete superseded repetitive advice when a structural mechanism owns it; retain only the non-obvious reason or limits. Do not rewrite source or tests merely to make a check green. An expected value copied from the implementation can encode the bug: derive it from the user's criterion, a trusted specification, or a baseline whose behavior is explicitly intended. Have the independent reviewer challenge both the oracle and the implementation. Human review should concentrate on boundaries, tradeoffs, uncertain expectations, and unautomated behavior.
 
+## Verify inputs and side effects
+
+Reproduce the reported input with its device or input method, gesture, starting target, and relevant application state. Record substitute inputs as separate observations. If a swipe fails while a mouse wheel works, use the wheel to investigate scrollability and verify the fix with the swipe. Check whether the gesture also activates the control underneath it when that would matter.
+
+When a transition changes the action behind a control, check what the old input can trigger after the transition. For consequential actions, exercise relevant repeated or delayed input and reentry after reopening when applicable. Compare persisted state, request counts, or operation identifiers with the expected result. Keep a subsequent consequential action behind distinct user intent. A receipt that settles once and a control that starts a fresh charge can both be technically valid while producing an unintended action in sequence.
+
+When a real flow reaches outcomes nondeterministically, use a deterministic fixture for the relevant outcome-specific checks and exercise the actual user path separately. Record the outcomes reached in each run. Keep any unobserved runtime outcome `NOT RUN`.
+
+## Inspect the running interface
+
+1. Open the supplied reference and actual captures with a Codex capability that can directly inspect images. Identify which images represent the design reference, baseline, and candidate. Extract the intended hierarchy, layout, and interaction from the reference, and identify sample labels, values, and states. Use the product contract for what the running implementation must display or do.
+2. Compare relevant states at matching viewport, scale, and locale when feasible. Record any difference that affects the judgment. Use the full screen for hierarchy and spacing, and use original-resolution crops for clipping, contact, and legibility. Use original pixels or measured runtime coordinates for exact geometry. When timing or motion matters, inspect a sequence or recording as well.
+3. Record the visible defect and its location before attributing a cause. Trace it to the view, layout, asset, or data owner. Support the diagnosis with code or runtime evidence, then recapture the affected state after the scoped fix. Check nearby controls and protected content for new overlap.
+4. Pair visible results with actual input and state observations when the claim concerns behavior. Use [input and side-effect checks](#verify-inputs-and-side-effects) for hit targets, saved values, actions, and balances. Record visual acceptance as `NOT RUN` when the relevant image or sequence cannot be inspected. Keep source captures under the applicable [private storage policy](storage-policy.md).
+
 ## Visual correction loop
 
 Use this loop for generated, replaced, or repositioned artwork when appearance matters to acceptance. Scope the checks to the affected artwork and how the product displays it.
 
-1. Define the visible result before generation. Record reference imagery, minimum displayed size, intended crop, contact landmarks, the support surface, and layer order where relevant. Capture the same existing viewport and state when available.
+1. Define the visible result before generation. Record reference imagery, minimum displayed size, intended crop, contact landmarks, the support surface, and layer order where relevant. Protect the focal content and usable input regions together across the affected states. Capture the same existing viewport and state when available.
 2. Inspect the source and one provisional composite at the intended scale. Check transparent edges, anatomy, contact, perspective, scale, and occlusion. If the source is wrong, revise the generation brief or the affected layer. If the source reads correctly by itself, adjust anchors, clipping, or layer order in the layout. Keep versioned source identity and contact measurements.
-3. Capture the real affected view in representative configurations. Compare the whole screen and the contact crop against the reference or baseline. Record the observed defect location, cause, correction, and retest outcome. Repeat the affected stage when the result still looks wrong.
+3. [Inspect the running interface](#inspect-the-running-interface) in representative configurations. Compare the whole screen and the contact crop against the reference or baseline. Record the correction and retest outcome. Repeat the affected stage when the result still looks wrong.
 4. Add a narrowly scoped regression for measurable invariants such as aligned landmarks, foreground reach, layer order, or overlap with input regions. Directly inspect appearance criteria such as floating figures or unnatural hands. Record unobserved views as NOT RUN and visible unresolved defects as failing visual acceptance.
 
 ## Build a small project verification recipe

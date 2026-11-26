@@ -59,6 +59,30 @@ class VerificationPolicyDocs(unittest.TestCase):
         self.assertIn('references/verification.md#xcode-builds-and-test-selection', skill)
         self.assertIn('references/continuity-and-evidence.md#status-and-acceptance-ledger', skill)
 
+    def test_visual_review_links_to_direct_inspection_and_runtime_checks(self):
+        skill = SKILL.read_text()
+        guide = VERIFICATION.read_text()
+        self.assertIn('references/verification.md#inspect-the-running-interface', skill)
+        self.assertIn('## Inspect the running interface', guide)
+        self.assertIn('directly inspect images', guide)
+        self.assertIn('recording as well', guide)
+        self.assertIn('visual acceptance as `NOT RUN`', guide)
+        self.assertIn('Pair visible results with actual input and state observations', guide)
+
+    def test_input_review_distinguishes_substitute_input_and_delayed_side_effects(self):
+        skill = SKILL.read_text()
+        guide = VERIFICATION.read_text()
+        self.assertIn('references/verification.md#verify-inputs-and-side-effects', skill)
+        self.assertIn('## Verify inputs and side effects', guide)
+        self.assertIn('verify the fix with the swipe', guide)
+        self.assertIn('repeated or delayed input and reentry after reopening', guide)
+        self.assertIn('Keep any unobserved runtime outcome `NOT RUN`', guide)
+
+    def test_retries_and_handoffs_check_effective_inputs(self):
+        self.assertIn('confirm the artifact and effective mode it actually read', VERIFICATION.read_text())
+        self.assertIn('isolate their outputs or serialize the writers', VERIFICATION.read_text())
+        self.assertIn('the exact ref, revision, artifact, and effective configuration', CONTINUITY.read_text())
+
     def test_unavailable_product_acceptance_can_be_deferred_without_passing_it(self):
         skill = SKILL.read_text()
         self.assertIn('user-acceptance exception', skill)

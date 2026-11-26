@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "active_task": null,
-  "latest_task": "2026-10-20-user-acceptance-deferral",
+  "latest_task": "2026-11-26-visual-and-input-verification",
   "tasks": [
     {
       "id": "2026-10-15-package-skill",
@@ -136,6 +136,20 @@
       "pr": "https://github.com/hojin-kr/repo-supervisor/pull/2",
       "next_entry_points": [
         "skills/repo-supervisor/SKILL.md",
+        "tests/test_verification_policy.py"
+      ]
+    },
+    {
+      "id": "2026-11-26-visual-and-input-verification",
+      "title": "Strengthen visual, input, and build-handoff verification",
+      "status": "completed",
+      "entry_file": ".repo-history/tasks/2026-11-26-visual-and-input-verification.md",
+      "last_update": "2026-11-26",
+      "branch": "main",
+      "next_entry_points": [
+        "skills/repo-supervisor/SKILL.md",
+        "skills/repo-supervisor/references/verification.md",
+        "skills/repo-supervisor/references/continuity-and-evidence.md",
         "tests/test_verification_policy.py"
       ]
     }
