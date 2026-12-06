@@ -38,7 +38,7 @@ Use ChatGPT Codex and the available built-in tools, assigning work according to 
 - [Execution protocol and synthetic examples](skills/repo-supervisor/references/execution-protocol.md): profile selection, dependency-graph validation, single-writer boundaries, retries, decomposition, and integrated review.
 - [Checkpoints and evidence status](skills/repo-supervisor/references/continuity-and-evidence.md): deduplication, task resumption, baseline comparison, distinguishing transient outages from failures, and completion and delivery status by revision.
 
-This is a manual execution contract followed by the skill, not an automatic scheduler. Handle simple changes directly; if delegation tools are unavailable, execute sequentially under the same contract. Distinguish passing unit tests from meeting acceptance criteria for the actual user flow.
+At kickoff the supervisor assigns owners for implementation and verification. A bounded worker gets one observable outcome, source references, a write boundary, and a check. If an input is missing or conflicts with the checkout, the worker returns the evidence and the supervisor resolves it before dependent work starts. The supervisor follows the team's results through an integrated check of the original request and authorized delivery. When the user requests a team, dispatch ready work to available agents. Otherwise a simple change can stay with one agent. Without delegation tools the supervisor follows the same steps sequentially and reports any limit on independent review.
 
 ## Reduce recurring errors through structure and verification
 

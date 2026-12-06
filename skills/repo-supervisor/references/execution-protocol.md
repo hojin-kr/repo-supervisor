@@ -47,6 +47,17 @@ redecomposition_budget: A finite limit inherited by replacement packets
 
 For each dependency edge, specify the producer's output, version, and consumer assumptions (types, error semantics, state invariants, fixtures). For command-driven acceptance, link a [verification packet](verification.md) containing the exact command, expected result, environment identity, and snapshot-bound report. A dependency is satisfied by a verified output, not a worker's completion message. Include an integration unit that exercises the combined user flow. A table of IDs and edges is sufficient; no orchestration service is required.
 
+### Brief a bounded executor
+
+The coordinator fills in the packet before assignment. Give the worker a short brief drawn from that packet, using the following order. It should be usable without the planning conversation.
+
+1. **Read.** Name the base, the entry point to inspect (path and symbol or document heading), and the accepted requirement or dependency contract. Identify which behavior is requested and which facts have been observed. The worker opens these references and checks that the base and relevant working state match the assignment.
+2. **Produce.** State one observable output, the allowed edits, and the invariant to preserve. If determining the correct behavior requires choosing between incompatible interpretations, assign a read-only investigation first. Its deliverable is the conflicting evidence and the open decision. The coordinator settles the decision before assigning edits.
+3. **Check.** Give each criterion an ID, input or trigger, action, and expected observation. Use a check already available at the named entry point, or describe the exact manual observation. Split independently testable behaviors into separate packets when each can preserve its invariants; keep the final combined flow with the integrator.
+4. **Return.** Identify the packet, base, exact candidate (including uncommitted edits), and changed paths. For each criterion return `ID | expected | observed | pass/fail/blocked/not-run | evidence reference`. Cite the inspected source or actual check output for each observation. Label a paraphrase as a summary; when quoting output, copy it exactly. For an unavailable observation, record the missing input or tool and the smallest next action. Stop if an anchor is missing, the contract conflicts with source, or the write boundary must expand. The coordinator checks the cited evidence before releasing dependents.
+
+For example, in U2 below, the coordinator can specify “call the validator with a whitespace-only title; expect the rejection defined in U1 v1” and “call it with a valid title; expect acceptance.” If the referenced validator entry point cannot be found at the assigned revision, the worker returns the inspected path and search result, marks the calls not-run, and asks the coordinator to resolve the entry point. If the calls run and whitespace is accepted, the worker records a failed check with the observed return value. Neither outcome releases the integration unit.
+
 ## Dispatch, reconcile, and recover
 
 1. Freeze the shared contract and base revision. Confirm there is no competing writer or duplicate active task. Assign one writer for overlapping files or symbols; reviewers are read-only. Concurrent notes in a shared history file also need a single writer.

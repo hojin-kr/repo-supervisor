@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "active_task": null,
-  "latest_task": "2026-11-26-visual-and-input-verification",
+  "latest_task": "2026-12-06-bounded-worker-handoffs",
   "tasks": [
     {
       "id": "2026-10-15-package-skill",
@@ -151,6 +151,18 @@
         "skills/repo-supervisor/references/verification.md",
         "skills/repo-supervisor/references/continuity-and-evidence.md",
         "tests/test_verification_policy.py"
+      ]
+    },
+    {
+      "id": "2026-12-06-bounded-worker-handoffs",
+      "title": "Guide bounded workers from assignment to verified handoff",
+      "status": "completed",
+      "entry_file": ".repo-history/tasks/2026-12-06-bounded-worker-handoffs.md",
+      "last_update": "2026-12-06",
+      "branch": "main",
+      "next_entry_points": [
+        "skills/repo-supervisor/SKILL.md",
+        "skills/repo-supervisor/references/execution-protocol.md"
       ]
     }
   ]
