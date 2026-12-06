@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "active_task": null,
-  "latest_task": "2026-12-06-bounded-worker-handoffs",
+  "latest_task": "2026-12-06-team-dispatch",
   "tasks": [
     {
       "id": "2026-10-15-package-skill",
@@ -163,6 +163,18 @@
       "next_entry_points": [
         "skills/repo-supervisor/SKILL.md",
         "skills/repo-supervisor/references/execution-protocol.md"
+      ]
+    },
+    {
+      "id": "2026-12-06-team-dispatch",
+      "title": "Form teams and check proposed dispatch batches",
+      "status": "completed",
+      "entry_file": ".repo-history/tasks/2026-12-06-team-dispatch.md",
+      "last_update": "2026-12-06",
+      "branch": "main",
+      "next_entry_points": [
+        "skills/repo-supervisor/scripts/check_dispatch.py",
+        "tests/fixtures/handoff/README.md"
       ]
     }
   ]

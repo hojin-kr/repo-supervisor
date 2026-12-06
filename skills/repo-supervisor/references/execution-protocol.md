@@ -20,6 +20,22 @@ Estimate the whole packet: instructions + required source + dependency contracts
 
 Before dispatch, manually validate the packet table: every dependency ID exists; edges form an acyclic graph (there is a ready node until all nodes are ordered); each consumed contract has a verified version; no simultaneously active units overlap write scopes or shared mutable resources. Missing dependencies, cycles, and conflicting writers make the affected units unready. Split a cycle by resolving the contract in a coordinator investigation or combine the coupled units. One writer also owns integration and shared history updates.
 
+### Optional dispatch check
+
+From the skill directory, run `python3 scripts/check_dispatch.py tasks.json` (Python 3.9+). Supply a JSON array describing the proposed batch and its prerequisites. Include every currently active writer. For example:
+
+```json
+[
+  {"id":"contract","state":"verified","depends_on":[],"write_scope":[]},
+  {"id":"editor","state":"pending","depends_on":["contract"],"write_scope":["src/editor.py"]},
+  {"id":"review","state":"pending","depends_on":["editor"],"write_scope":[]}
+]
+```
+
+Here `editor` is ready and `review` waits for it. Mark a row `verified` only after checking its exact output and evidence. `active` reserves its declared files. Every pending row whose dependencies are verified is proposed for concurrent dispatch. If two proposed or active writers claim the same file, the report names both. Serialize their work with a dependency or revise their ownership before dispatching either pending writer. Cycles and missing dependencies prevent affected work from becoming ready. Unrelated ready IDs remain visible even when another row has an issue.
+
+Use unique IDs and exact repository-relative file names with forward slashes. Expand directory, glob, and symbol scopes into files first and use one spelling per physical file. The check only compares declared path strings. The coordinator still checks aliases, shared resources, scope completeness, capabilities, evidence, and other readiness conditions. The CLI prints JSON with `ready`, `waiting` (unverified prerequisite IDs), and `issues` (reasons by task). Exit 0 means no structural issues, 1 means inspect reported issues, and 2 means the input could not be read or interpreted. The check reads the table without running task commands or starting workers.
+
 ## Task packet
 
 Copy this structure into a task note and fill it with real, portable references before dispatch. Empty required contracts mean the unit is not ready.

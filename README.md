@@ -11,6 +11,7 @@ skills/repo-supervisor/
 ├── SKILL.md
 ├── agents/openai.yaml
 ├── scripts/
+│   ├── check_dispatch.py
 │   ├── verify.py
 │   └── coordination_policy.py
 ├── assets/verification-packet.json
@@ -37,8 +38,9 @@ Use ChatGPT Codex and the available built-in tools, assigning work according to 
 
 - [Execution protocol and synthetic examples](skills/repo-supervisor/references/execution-protocol.md): profile selection, dependency-graph validation, single-writer boundaries, retries, decomposition, and integrated review.
 - [Checkpoints and evidence status](skills/repo-supervisor/references/continuity-and-evidence.md): deduplication, task resumption, baseline comparison, distinguishing transient outages from failures, and completion and delivery status by revision.
+- [Run the handoff exercise](tests/fixtures/handoff/README.md) to check whether a worker catches a lost save after the validation unit test passes.
 
-At kickoff the supervisor assigns owners for implementation and verification. A bounded worker gets one observable outcome, source references, a write boundary, and a check. If an input is missing or conflicts with the checkout, the worker returns the evidence and the supervisor resolves it before dependent work starts. The supervisor follows the team's results through an integrated check of the original request and authorized delivery. When the user requests a team, dispatch ready work to available agents. Otherwise a simple change can stay with one agent. Without delegation tools the supervisor follows the same steps sequentially and reports any limit on independent review.
+At kickoff the supervisor assigns owners for implementation and verification. A bounded worker gets one observable outcome, source references, a write boundary, and a check. If an input is missing or conflicts with the checkout, the worker returns the evidence and the supervisor resolves it before dependent work starts. The supervisor follows the team's results through an integrated check of the original request and authorized delivery. When delegation is permitted and available, dispatch ready work if the user requests a team or if several units can be verified independently and assigned clear owners. A single coupled change can stay with one agent when team composition is open. Without delegation tools the supervisor follows the same steps sequentially and reports any limit on independent review.
 
 ## Reduce recurring errors through structure and verification
 
