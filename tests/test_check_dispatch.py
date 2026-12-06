@@ -39,6 +39,7 @@ class DispatchCLI(unittest.TestCase):
         report = json.loads(result.stdout)
         self.assertEqual(result.returncode, 1)
         self.assertEqual(report["ready"], ["go"])
+        self.assertEqual(report["active"], ["active"])
         self.assertEqual(set(report["issues"]), {"active", "clash", "one", "two"})
         self.assertEqual(report["waiting"], {"later": ["go"]})
 
@@ -48,7 +49,20 @@ class DispatchCLI(unittest.TestCase):
                                  row("third", deps=["second"], files=["shared"])])
         self.assertEqual(result.returncode, 0)
         self.assertEqual(json.loads(result.stdout), {
-            "ready": ["second"], "waiting": {"third": ["second"]}, "issues": {}})
+            "ready": ["second"], "waiting": {"third": ["second"]}, "issues": {},
+            "active": []})
+
+    def test_no_ready_rows_can_mean_work_is_active_or_verified(self):
+        for table, active in [
+            ([row("b", "active"), row("a", "active")], ["a", "b"]),
+            ([row("b", "verified", deps=["a"]), row("a", "verified")], []),
+        ]:
+            with self.subTest(table=table):
+                result = self.run_table(table)
+                self.assertEqual(result.returncode, 0)
+                report = json.loads(result.stdout)
+                self.assertEqual(report["ready"], [])
+                self.assertEqual(report["active"], active)
 
     def test_duplicate_field_cannot_erase_a_file_claim(self):
         result = self.run_json('[{"id":"unit","state":"pending","depends_on":[],'

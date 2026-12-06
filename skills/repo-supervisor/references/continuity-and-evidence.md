@@ -16,6 +16,15 @@ Do not copy whole conversations or sensitive tool output into history. Store red
 
 On resume, inspect live status, diff, branch, dependencies, and candidate revision. Reconcile changes since the checkpoint and confirm the prior writer has handed off before writing. Reuse evidence only when its source, asset, configuration, dependency, toolchain, artifact, and relevant runtime inputs still match; the same Git revision alone is insufficient. See [change-impact verification](verification.md#select-checks-by-change-impact) for input identity and targeted invalidation. Rerun affected checks when a relevant input changes, then resume the next unmet criterion instead of replaying all work or starting a duplicate task.
 
+## After a handoff or interruption
+
+At a worker return, interruption, or proposed final report, consult the original request and the acceptance ledger below. Match the handoff to the current task, work area and deliverable first. If a report describes another assignment, keep the current task open and inspect its authorized inputs. Include any requested delivery milestone. Use the first unmet criterion to choose a concrete next action.
+
+- If a worker reports success or returns partial work, inspect the candidate and its evidence. For a reported defect, run the available, safe acceptance flow on the unchanged candidate before editing. If the baseline cannot be measured, record why. If the check fails, route the smallest repair to an owner and repeat the affected acceptance flow.
+- If the worker is silent or a tool times out, check the live session, process, or work claim. While the writer is active, wait for its result and advance any independent work. Once it has exited, reconcile the partial diff and resume the first unmet criterion. If ownership is uncertain, record the evidence needed for a safe handoff before assigning a second writer.
+- If a prerequisite is missing, attempt authorized recovery within the existing retry budget and continue unrelated ready work. When all remaining paths require unavailable inputs or permissions, checkpoint the observed blocker, remaining criterion, owner and resumption trigger. Honor an explicit user stop immediately.
+- Report completion only for outcomes supported by current evidence. Confirm requested delivery at its destination. If the existing user-acceptance exception applies, explicitly record the deferred criterion and its confirmation steps.
+
 ## Status and acceptance ledger
 
 Use these states in task notes; existing indexes can retain their schema and link the detailed ledger. No database or new runtime is required.

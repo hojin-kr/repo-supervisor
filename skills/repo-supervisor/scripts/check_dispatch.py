@@ -82,15 +82,20 @@ def check(table):
 
     for task in rows.keys() - set(ordered):
         issues[task].append("dependency cycle or depends on one")
-    for task, row in rows.items():
-        if row["state"] == "active" or task in candidates:
-            for name in row["write_scope"]:
-                claims[name].add(task)
+    active = {task for task, row in rows.items() if row["state"] == "active"}
+    for task in active | candidates:
+        for name in rows[task]["write_scope"]:
+            claims[name].add(task)
     for name, owners in sorted(claims.items()):
         if len(owners) > 1:
             for task in owners:
                 issues[task].append(f"write conflict on {name}: " + ", ".join(sorted(owners)))
-    return {"ready": sorted(candidates - issues.keys()), "waiting": waiting, "issues": dict(issues)}
+    return {
+        "ready": sorted(candidates - issues.keys()),
+        "active": sorted(active),
+        "waiting": waiting,
+        "issues": dict(issues),
+    }
 
 
 def main():
