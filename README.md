@@ -34,13 +34,13 @@ The user's implementation request is the basis for this approval; the README or 
 
 ## Task contracts and resumption
 
-Use ChatGPT Codex and the available built-in tools, assigning work according to Codex model capability profiles. Do not call external AI services or switch services based on quotas. If Codex is blocked, preserve a checkpoint and report the cause. First check required capabilities, permissions, and context budget; then use a task packet that specifies one goal, a limited write scope, inputs and outputs, acceptance criteria, dependencies, and stop conditions. The coordinator handles design and resolves uncertainty; split out independent implementation and review only when the contracts and write boundaries are ready.
+The supervisor uses available ChatGPT Codex models and native tools. It assigns each worker one observable outcome, the relevant sources, a write scope and an acceptance check. It forms a team when delegation is permitted and available and the user requests a team or several units have independent checks and clear owners. A single coupled change can stay with one agent. When delegation is unavailable, the supervisor runs the units sequentially and reports any limits on independent review. [Execution protocol](skills/repo-supervisor/references/execution-protocol.md)
 
-- [Execution protocol and synthetic examples](skills/repo-supervisor/references/execution-protocol.md): profile selection, dependency-graph validation, single-writer boundaries, retries, decomposition, and integrated review.
-- [Checkpoints and evidence status](skills/repo-supervisor/references/continuity-and-evidence.md): deduplication, task resumption, baseline comparison, distinguishing transient outages from failures, and completion and delivery status by revision.
-- [Run the handoff exercise](tests/fixtures/handoff/README.md) to check whether a worker catches a lost save after the validation unit test passes.
+To inspect a proposed batch, run `python3 skills/repo-supervisor/scripts/check_dispatch.py tasks.json` from the repository root with Python 3.9 or later. The report lists eligible units in `ready`, declared running units in `active`, unmet prerequisites in `waiting`, and structural problems in `issues`. An empty `ready` list can mean another worker is still running. [Sample task table](skills/repo-supervisor/references/execution-protocol.md#optional-dispatch-check)
 
-At kickoff the supervisor assigns owners for implementation and verification. A bounded worker gets one observable outcome, source references, a write boundary, and a check. If an input is missing or conflicts with the checkout, the worker returns the evidence and the supervisor resolves it before dependent work starts. The supervisor follows the team's results through an integrated check of the original request and authorized delivery. When delegation is permitted and available, dispatch ready work if the user requests a team or if several units can be verified independently and assigned clear owners. A single coupled change can stay with one agent when team composition is open. Without delegation tools the supervisor follows the same steps sequentially and reports any limit on independent review.
+When a worker reports completion, the supervisor checks the current candidate against the original request. For a reported defect, it reproduces the user flow before editing when feasible, then verifies the repair and any requested delivery. If a worker goes silent, it checks who still owns the work before reassigning it. If a required input is missing, it continues independent work and records what would allow the blocked work to resume. [Handoff and interruption guidance](skills/repo-supervisor/references/continuity-and-evidence.md#after-a-handoff-or-interruption)
+
+The [handoff exercise](tests/fixtures/handoff/README.md) includes a guided example and a blind trial. In the trial, a worker reports a passing validation test. The supervisor must establish whether reopening a record preserves the saved title, or report the missing implementation that prevents verification.
 
 ## Reduce recurring errors through structure and verification
 
@@ -60,7 +60,7 @@ The project was written independently while referring to pstack's principles; [f
 
 Keep only general policies, synthetic examples, and tests in the public repository. Keep real volume identifiers, host paths, settings, state, raw logs, and backups outside all Git checkouts. The [storage policy](skills/repo-supervisor/references/storage-policy.md) and small policy module cover local privacy boundaries, volume observations, space reservations, and recovery comparisons. They reuse the existing task packet and strict v1 verification tool.
 
-The service-selection and cost/quota-switching implementation and related synthetic tests have been removed. Current tests check the storage boundary and verification tools. No physical mount inspection or file-movement tools are provided; move decisions preserve the source and do not authorize permanent deletion.
+The service-selection and cost/quota-switching implementation and related synthetic tests have been removed. The regression suite covers storage boundaries, dispatch checks and verification tools. No physical mount inspection or file-movement tools are provided; move decisions preserve the source and do not authorize permanent deletion.
 
 ## Installation
 
@@ -88,6 +88,10 @@ $repo-supervisor Check the current repository state and previous work history, t
 
 ```text
 $repo-supervisor Implement the requested feature, run the necessary verification, and deliver it as a work unit.
+```
+
+```text
+$repo-supervisor Resume the previous worker’s change. Verify that rejecting a blank title preserves the saved title after reopening, and fix the issue if it persists.
 ```
 
 Planning requests are investigated read-only. Implementation requests proceed through delivery of verified work within scope under the execution contract described in the key design concept above.
